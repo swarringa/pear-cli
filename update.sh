@@ -1,12 +1,25 @@
 #!/usr/bin/env bash
 # Bump sources.json to the latest (or given) pear release.
 # Usage: ./update.sh [version]   e.g. ./update.sh 3.7.0
+# Exits 0 without changes if sources.json is already at that version.
+# Uses $GITHUB_TOKEN (if set) to avoid GitHub API rate limits.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-version="${1:-$(curl -fsSL https://api.github.com/repos/holepunchto/pear/releases/latest | jq -r .tag_name)}"
+auth=()
+if [ -n "${GITHUB_TOKEN:-}" ]; then
+  auth=(-H "Authorization: Bearer $GITHUB_TOKEN")
+fi
+
+version="${1:-$(curl -fsSL "${auth[@]}" https://api.github.com/repos/holepunchto/pear/releases/latest | jq -r .tag_name)}"
 version="${version#v}"
-echo "pear version: $version"
+current=$(jq -r .version sources.json)
+
+if [ "$version" = "$current" ]; then
+  echo "pear is already at $current"
+  exit 0
+fi
+echo "pear version: $current -> $version"
 
 json=$(jq -n --arg v "$version" '{version: $v}')
 for pair in x86_64-linux:linux-x64 aarch64-linux:linux-arm64 x86_64-darwin:darwin-x64 aarch64-darwin:darwin-arm64; do
