@@ -1,19 +1,19 @@
 {
-  "version": "3.7.0",
+  "version": "3.8.0",
   "x86_64-linux": {
     "asset": "pear-linux-x64.zip",
-    "hash": "sha256-FNQcFu3xSwXPCOGcdEOTkX8bECrdnQDfODbtoKwjAHk="
+    "hash": "sha256-HElsUsGALbzZQ2s9eJ9QiqNvxVdA3gxM1/bZqPi6Bjs="
   },
   "aarch64-linux": {
     "asset": "pear-linux-arm64.zip",
-    "hash": "sha256-w3RwU4ZSuvJVQdrshL+jYBvdFlzbsIrebtnnpiZVe9k="
+    "hash": "sha256-9GCFjNwEzzzql+jUzXfJ9f3do+1qB86SqJC8Sigdzmo="
   },
   "x86_64-darwin": {
     "asset": "pear-darwin-x64.zip",
-    "hash": "sha256-hEHGxsOBAW1qbYrjiTHEFg3zfs9QQMBu+ymGMTv8/ak="
+    "hash": "sha256-gexyGzQXBiZV9RWAW/uVaZtPng32wVecE0pPDb4rWj8="
   },
   "aarch64-darwin": {
     "asset": "pear-darwin-arm64.zip",
-    "hash": "sha256-fTs3Z8IhqFcQGvxJ7ZVI6QWO9l6nUPuppKV5P2wU8D0="
+    "hash": "sha256-fHCB27YMVuRcAxRq35gLcNLTNmHLd1fM2BY6CTP2fpo="
   }
 }
